@@ -2,6 +2,10 @@
 
 This Blender 2.8 Addon tries to support Blender artists in the material design process in a way different to the current approach Blender does it. It puts a small layer above it's low level node setup, by abstracting a single material as a bounded instead of an individual component. Materials are node groups with several inputs and outputs and can be composed using predefined masks. This way does not remove the low level abilities.
 
+# Current Releases:
+
+* Version 0.1.0[Node Wizard v0.1.0](https://github.com/black-h0bB1T/material_node_wizard/blob/master/releases/0.1.0/material_node_wizard.zip)
+
 # Functionality from top to bottom
 
 ![Material from Textures](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/material_from_textures.jpg)
@@ -72,3 +76,20 @@ Select one or more nodes that have a **Normal** output and click this button. Th
 Select the image texture that contains the DirectX normal map and click on this button. This plugs a node group between the output and the receivers. This redirects the vectors Y axis to be compatible with the normal maps Blender requires (OpenGL based):
 
 ![DX2OGL](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/dx2ogl.jpg)
+
+## UV Vector Distortion
+
+As the name implies, creates a vector distortion node group, that can be plugged in front of a textures / material UV input. I found this setup here: https://cgmasters.net/free-tutorials/blender-giveaway-cycles-shader-prime-elements/ (thanks for this idea Aidy!):
+
+![UV Vector Distortion](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/vector_distortion.jpg)
+
+## UV Vector Blur
+
+Same as the **UV Vector Distortion** and from the same source:
+
+![UV Vector Blur](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/vector_blur.jpg)
+
+# Masks and Materials
+
+Both of these work quite identical. Select the mask or material an click on the corresponding **Add** button to get the node on your mouse cursor for placement. These are currently quick setups which are planned to fine tuned and enhanced in the future. Ideas an contributions are always welcome.
+An idea for future versions is to add user databases with ready made setups and auto-rendering of previews and/or downloading setups from websites.
