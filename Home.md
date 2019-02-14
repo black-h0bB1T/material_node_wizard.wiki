@@ -45,6 +45,8 @@ This section offers ways to create (currently two) layers of selected material n
 
 Select two nodes that you want to layer and click on one of the two options. This creates a setup that mixes both using a mix shader and a quick mask. In addition the layers are separated *in depth* using a normal, so it looks like real layers (e.g. bricks and plaster). The first selected material is the lower one.
 
+The quick mask (using noise and color ramp) is just a starting point, you can plug an other mask into it.
+
 ## Shader based
 
 ![Shader based](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/two_layer_shader.jpg)
@@ -56,3 +58,17 @@ The mixer node has inputs the define the color (defaults to red), specularity an
 ![Texture based](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/two_layer_texture.jpg)
 
 This is essentially identical to the **Shader based** setup, but fills the node editor, which is not the best way. This was my first approach in development, but I left it there, maybe its useful to someone :)
+
+# Node Support Tools
+
+## Create Normal Scaler
+
+Select one or more nodes that have a **Normal** output and click this button. This plugs a node scaler between this output and all connected inputs. This utility scales the Z axis of the vector to affect the faked depth impression of the normal vector:
+
+![Normal Scaler](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/normal_scaler.jpg)
+
+## Create DX2OGL Normal Converter
+
+Select the image texture that contains the DirectX normal map and click on this button. This plugs a node group between the output and the receivers. This redirects the vectors Y axis to be compatible with the normal maps Blender requires (OpenGL based):
+
+![DX2OGL](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/dx2ogl.jpg)
