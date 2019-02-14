@@ -1,7 +1,32 @@
 # Node Wizard
 
-This Blender 2.8 Addon tries to support Blender Artists in the Material Design Process in a way different to the current approach Blender does it. It puts a small layer above it's low level node setup, by abstracting a single material as a bounded instead of an individual component. Materials are node groups with several inputs and outputs and can be composed using predefined masks. This way does not remove the low level abilities.
+This Blender 2.8 Addon tries to support Blender artists in the material design process in a way different to the current approach Blender does it. It puts a small layer above it's low level node setup, by abstracting a single material as a bounded instead of an individual component. Materials are node groups with several inputs and outputs and can be composed using predefined masks. This way does not remove the low level abilities.
 
-## Overview
+# Functionality from top to bottom
 
-![Main Interface](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/node_wizard.jpg)
+![Material from Textures](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/material_from_textures.jpg)
+
+This core component creates material nodes from selected textures. By clicking on one of the buttons, the file browser opens (in your texture folder). Upon selection, a node group using the selection is created. Created inputs and outputs depend on the available textures.
+
+## PBR Setup
+
+Select **any** texture from the PBR texture set. Node Wizard tries it's best to figure out the members of the group. Currently, the file name must have the usual type postfix at it end (e.g. _diffuse, _normal)! Postfixes are hardcoded at the moment, this may be configurable in a future version (take a look in [nw_texture_mapper.py](https://github.com/black-h0bB1T/material_node_wizard/blob/master/nw_texture_mapper.py) for supported postfixes)!
+The created node looks like this:
+
+![PBR Setup](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/pbr_setup.jpg)
+
+The inputs highlighted in green are always available. They can be used to scale and offset the mapped texture on the object. 
+The Vector input (input) is available if you've checked the **Add UV Input** property before creating the node. If not, the input is missing and the default UV map is used for mapping. This is sufficient in most cases, as you still have to possibilities to scale and pan the texture.
+Inputs highlighted in blue are available if **Add HSL/BC Setup** is selected. It's a simple way to adjust the color/diffuse part of the image. You may e.g. plug any of the available masks to the **HSL-Value** input the add brightness variation in certain areas, be creative!
+Wet intensity (yellow) is just an experiment. It lowers the roughness in the masked parts. Plug the **NW_Leak** Mask into it and experiment too.
+
+The available output depend on the available channels of the set. The primary output is **Shader** which could directly be used as material output. All other maps may be useful for further composition.
+
+## From Diffuse Image
+
+Not every texture is available as PBR set. This feature is very similar to the **PBR-Setup**, but using a color/diffuse map only. The selected texture is used to create the node group, the texture is used for the shaders **Base Color** input. Both **Roughness** and **Normal** is built from this texture:
+
+![From Diffuse Image](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/from_diffuse_image.jpg)
+
+Both violet and cyan highlighted inputs can be used to adjust roughness and normal processing. Use **Roughness** and **Height** output for finetuning.
+All other inputs are identical to the **PBR Setup**.
