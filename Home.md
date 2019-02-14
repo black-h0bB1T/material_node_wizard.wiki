@@ -30,3 +30,29 @@ Not every texture is available as PBR set. This feature is very similar to the *
 
 Both violet and cyan highlighted inputs can be used to adjust roughness and normal processing. Use **Roughness** and **Height** output for finetuning.
 All other inputs are identical to the **PBR Setup**.
+
+## Options
+
+* Add HSL/BC Setup: Adds HSL and brighness/contrast inputs to control the base color image.
+* Add UV Input: Instead of internally using the primary UV texture map, offers an input (**Vector**) for texture placement.
+* Clip Texture/Decal: Set all textures to **Clip**, so this material can be used as decal.
+
+# Material Layers
+
+This section offers ways to create (currently two) layers of selected material nodes. 
+
+![Material Layers](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/material_layers.jpg)
+
+Select two nodes that you want to layer and click on one of the two options. This creates a setup that mixes both using a mix shader and a quick mask. In addition the layers are separated *in depth* using a normal, so it looks like real layers (e.g. bricks and plaster). The first selected material is the lower one.
+
+## Shader based
+
+![Shader based](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/two_layer_shader.jpg)
+
+The mixer node has inputs the define the color (defaults to red), specularity and roughness for the area between both layers. In addition, the faked height can be adjusted too.
+
+## Texture based
+
+![Texture based](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/two_layer_texture.jpg)
+
+This is essentially identical to the **Shader based** setup, but fills the node editor, which is not the best way. This was my first approach in development, but I left it there, maybe its useful to someone :)
