@@ -91,5 +91,13 @@ Same as the **UV Vector Distortion** and from the same source:
 
 # Masks and Materials
 
-Both of these work quite identical. Select the mask or material an click on the corresponding **Add** button to get the node on your mouse cursor for placement. These are currently quick setups which are planned to fine tuned and enhanced in the future. Ideas an contributions are always welcome.
+Both of these work quite identical. Select the mask or material an click on the corresponding **Add** button to get the node on your mouse cursor for placement. These are currently quick setups which are planned to fine tuned and enhanced in the future. 
+
+![Masks and Materials](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/masks_and_materials.jpg)
+
+Currently available masks:
+
+![Masks](https://github.com/black-h0bB1T/material_node_wizard/blob/master/web/masks.jpg)
+
+Ideas an contributions are always welcome.
 An idea for future versions is to add user databases with ready made setups and auto-rendering of previews and/or downloading setups from websites.
