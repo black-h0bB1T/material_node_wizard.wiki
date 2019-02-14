@@ -4,7 +4,7 @@ This Blender 2.8 Addon tries to support Blender artists in the material design p
 
 # Current Releases:
 
-* Version [Node Wizard v0.1.0](https://github.com/black-h0bB1T/material_node_wizard/blob/master/releases/0.1.0/material_node_wizard.zip)
+* [Node Wizard v0.1.0](https://github.com/black-h0bB1T/material_node_wizard/blob/master/releases/0.1.0/material_node_wizard.zip)
 
 # Functionality from top to bottom
 
